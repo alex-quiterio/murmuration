@@ -1,27 +1,18 @@
 {
-  "name": "murmuration",
+  "name": "murmuration-simulator",
+  "version": "1.0.0",
   "private": true,
-  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Fly as one of ten thousand birds at sunset, then pull back and steer the whole murmuration.",
   "type": "module",
-  "description": "A starling murmuration simulation in React + TypeScript. Uses topological k-nearest neighbours (Ballerini et al. 2008) rather than the classic metric-radius boids model.",
+  "engines": { "node": ">=20.11" },
   "scripts": {
-    "dev": "vite",
-    "build": "npm run typecheck && vitest run && vite build",
-    "preview": "vite preview",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.core.json",
-    "test": "vitest run",
-    "test:watch": "vitest"
-  },
-  "dependencies": {
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "start": "node tools/serve.mjs web",
+    "build": "node tools/build.mjs",
+    "preview": "node tools/serve.mjs dist",
+    "flock": "bash core/build.sh"
   },
   "devDependencies": {
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
-    "@vitejs/plugin-react": "^6.1.2",
-    "typescript": "^5.6.3",
-    "vite": "^8.3.5",
-    "vitest": "^5.0.5"
+    "esbuild": "^0.28.2"
   }
 }

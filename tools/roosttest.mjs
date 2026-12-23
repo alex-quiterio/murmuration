@@ -1,0 +1,5 @@
+// dusk without pictures: do they gather, pour in, settle, and rise again?
+import {Flock} from '../web/js/sim.js';
+const f=new Flock(5),o=f.o,S=f.stats;let n=1;const step=()=>{o.wake=n?0:1;o.roost=n?Math.min(1,o.roost+(Math.hypot(S.cx-298,S.cz+18)<95||o.roost>.02?.00052:0)):Math.max(0,o.roost-.02);const k=n?.012:.004;o.hx+=((n?298:0)-o.hx)*k;o.hz+=((n?-18:0)-o.hz)*k;o.hy+=((n?40:62)-o.hy)*k;f.step()};
+const rep=t=>{let out=0,low=0,mx=0;const h=[0,0,0,0,0];for(let i=0;i<f.n;i++){if(f.dead[i])continue;const I=i*3,q=Math.hypot(f.p[I]-298,f.p[I+2]+18),y=f.p[I+1];if(q>120)out++;if(y<5&&q>18)low++;mx=Math.max(mx,Math.hypot(f.v[I],f.v[I+1],f.v[I+2]));h[Math.min(4,y/12|0)]++;}console.log(`${t}s roost ${o.roost.toFixed(2)} down ${S.land} centre ${S.cx.toFixed(0)},${S.cy.toFixed(0)},${S.cz.toFixed(0)} far ${out} skimming ${low} heights ${h} vmax ${mx.toFixed(0)}`)};
+for(let i=0;i<240;i++)f.step();for(let t=0;t<=76*60;t++){step();if(t%480===0)rep(t/60)}n=0;console.log('light again');for(let t=0;t<=8*60;t++){step();if(t%240===0)rep(t/60)}
